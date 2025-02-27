@@ -1,11 +1,12 @@
 {% extends "ledger/base.html" %}
 
 {% block content %}
-    <h2>{{ recipe.name }}</h2>
-    <h3>Ingredients</h3>
+    <h2>Recipes List</h2>
     <ul>
-        {% for ri in recipe.ingredients.all %}
-            <li>{{ ri.ingredient.name }}: {{ ri.quantity }}</li>
+        {% for recipe in recipes %}
+            <li>
+                <a href="{{ recipe.get_absolute_url }}">{{ recipe.name }}</a>
+            </li>
         {% endfor %}
     </ul>
 {% endblock %}
