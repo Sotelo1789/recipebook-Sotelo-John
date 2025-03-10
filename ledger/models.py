@@ -2,11 +2,26 @@
 
 from django.db import models
 from django.urls import reverse
+from django.contrib.auth.models import User
+
+
+class Profile(models.Model):
+    """
+    Extends the default User model with additional information.
+    Name is at most 50 characters.
+    Short bio is stored as a TextField (should be more than 255 characters).
+    """
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    short_bio = models.TextField()
+
+    def __str__(self):
+        """Return the profile name."""
+        return self.name
 
 
 class Ingredient(models.Model):
     """Model representing an ingredient."""
-
     name = models.CharField(max_length=100)
 
     def __str__(self):
@@ -20,8 +35,12 @@ class Ingredient(models.Model):
 
 class Recipe(models.Model):
     """Model representing a recipe."""
-
     name = models.CharField(max_length=100)
+    author = models.ForeignKey(
+        User, related_name='recipes', on_delete=models.CASCADE
+    )
+    created_on = models.DateTimeField(auto_now_add=True)
+    updated_on = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         """Return the name of the recipe."""
@@ -35,7 +54,7 @@ class Recipe(models.Model):
 class RecipeIngredient(models.Model):
     """
     Model representing the association between a Recipe and an Ingredient,
-    including the quantity of the ingredient required for the recipe.
+    including the quantity required.
     """
     recipe = models.ForeignKey(
         Recipe, related_name='ingredients', on_delete=models.CASCADE
