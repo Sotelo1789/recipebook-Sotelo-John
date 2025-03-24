@@ -9,7 +9,7 @@ class Profile(models.Model):
     """
     Extends the default User model with additional information.
     Name is at most 50 characters.
-    Short bio is stored as a TextField (should be more than 255 characters).
+    Short bio is stored as a TextField.
     """
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=50)
@@ -67,3 +67,19 @@ class RecipeIngredient(models.Model):
     def __str__(self):
         """Return a string representation of the recipe ingredient."""
         return f"{self.ingredient.name} ({self.quantity})"
+
+
+class RecipeImage(models.Model):
+    """
+    Model representing an image for a recipe.
+    The image field is required. The description is limited to 255 characters.
+    """
+    image = models.ImageField(upload_to='recipe_images/')
+    description = models.CharField(max_length=255)
+    recipe = models.ForeignKey(
+        Recipe, related_name='images', on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        """Return the description of the recipe image."""
+        return self.description
